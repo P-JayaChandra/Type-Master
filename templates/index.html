@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeMaster — Typing Race</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">TM</span><span>TYPE<span class="accent">MASTER</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span> ARCADE RACING <span class="top-divider">/</span> SEASON 01</div>
+    <button class="sound-btn" id="soundToggle" aria-label="Toggle sound">♫ <span>Sound on</span></button>
+  </header>
+
+  <main class="shell">
+    <section class="hero-row">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE KEYBOARD IS YOUR ENGINE</div>
+        <h1>TYPE. <span>RACE.</span> WIN.</h1>
+        <p class="subtitle">Four drivers. One finish line. Your typing speed decides the champion.</p>
+      </div>
+      <div class="season-card"><span class="season-label">YOUR GARAGE</span><strong>01 <small>/ 04</small></strong><span class="season-caption">Rookie driver</span></div>
+    </section>
+
+    <section class="race-panel">
+      <div class="panel-heading">
+        <div><span class="section-kicker">01 / THE CIRCUIT</span><h2>Neon Valley Raceway</h2></div>
+        <div class="race-status"><span class="status-dot"></span><span id="raceStatus">READY TO RACE</span></div>
+      </div>
+
+      <div class="track-scene" id="trackScene">
+        <div class="sky-glow"></div>
+        <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+        <div class="track-horizon"></div>
+        <div class="track-surface">
+          <div class="track-edge edge-left"></div><div class="track-edge edge-right"></div>
+          <div class="lane-line lane-one"></div><div class="lane-line lane-two"></div><div class="lane-line lane-three"></div>
+          <div class="finish-line"></div>
+          <div class="track-grid"></div>
+        </div>
+        <div class="track-label label-start">START</div><div class="track-label label-finish">FINISH</div>
+        <div class="car-lane lane-player"><div class="car car-player" id="car-player"><span class="car-glow"></span><span class="car-body"><i></i></span><span class="car-number">01</span></div><span class="driver-label">YOU <b>· PLAYER</b></span></div>
+        <div class="car-lane lane-rival lane-rival-one"><div class="car car-cyan" id="car-ai1"><span class="car-glow"></span><span class="car-body"><i></i></span><span class="car-number">02</span></div><span class="driver-label">NOVA <b>· AI</b></span></div>
+        <div class="car-lane lane-rival lane-rival-two"><div class="car car-orange" id="car-ai2"><span class="car-glow"></span><span class="car-body"><i></i></span><span class="car-number">03</span></div><span class="driver-label">BOLT <b>· AI</b></span></div>
+        <div class="car-lane lane-rival lane-rival-three"><div class="car car-purple" id="car-ai3"><span class="car-glow"></span><span class="car-body"><i></i></span><span class="car-number">04</span></div><span class="driver-label">PIXEL <b>· AI</b></span></div>
+        <div class="countdown" id="countdown"><span>READY?</span></div>
+        <div class="track-vignette"></div>
+      </div>
+
+      <div class="race-stats">
+        <div class="stat"><span class="stat-label">YOUR SPEED</span><strong id="wpm">0 <small>WPM</small></strong></div>
+        <div class="stat"><span class="stat-label">ACCURACY</span><strong id="accuracy">100<small>%</small></strong></div>
+        <div class="stat"><span class="stat-label">TIME</span><strong id="timer">00:00</strong></div>
+        <div class="stat"><span class="stat-label">POSITION</span><strong id="position">— <small>/ 4</small></strong></div>
+      </div>
+    </section>
+
+    <section class="control-grid">
+      <div class="typing-card">
+        <div class="card-topline"><div><span class="section-kicker">02 / YOUR ENGINE</span><h2>Type to accelerate</h2></div><div class="difficulty-wrap"><label for="difficulty">DIFFICULTY</label><select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div></div>
+        <div class="prompt-box" id="promptBox" aria-label="Text to type"><span class="placeholder-prompt">Your race text will appear here. Hit start when you're ready.</span></div>
+        <label class="input-label" for="typingInput">YOUR KEYSTROKES <span id="inputHint">Press Start Race to begin</span></label>
+        <textarea id="typingInput" placeholder="Your keyboard is waiting..." disabled spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <div class="typing-actions"><button class="primary-btn" id="startBtn"><span>▶</span> START RACE</button><button class="secondary-btn" id="resetBtn">↻ RESET</button><span class="keyboard-tip">TIP: Accuracy matters as much as speed.</span></div>
+      </div>
+
+      <aside class="side-column">
+        <div class="leaderboard-card">
+          <div class="card-topline"><div><span class="section-kicker">03 / HALL OF FAME</span><h2>Top drivers</h2></div><span class="trophy">♛</span></div>
+          <div class="leader-list" id="leaderboard"><div class="leader-empty">Complete a race to enter the leaderboard.</div></div>
+        </div>
+        <div class="how-card"><div class="how-icon">⌨</div><div><strong>How to race</strong><p>Type the highlighted text accurately. Every correct character pushes your car forward. Beat the AI to the line!</p></div></div>
+      </aside>
+    </section>
+    <footer><span>TYPEMASTER <b>RACING DIVISION</b></span><span>BUILT FOR SPEED <i>✦</i> POWERED BY PYTHON</span></footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="resultModal">
+    <div class="result-modal">
+      <div class="result-burst">✦</div><div class="section-kicker">RACE COMPLETE</div><h2 id="resultTitle">PODIUM FINISH!</h2><p id="resultMessage">You crossed the finish line.</p>
+      <div class="result-metrics"><div><strong id="resultWpm">0</strong><span>WPM</span></div><div><strong id="resultAccuracy">0%</strong><span>ACCURACY</span></div><div><strong id="resultPlace">1st</strong><span>PLACE</span></div></div>
+      <label class="input-label" for="playerName">DRIVER NAME</label><input id="playerName" maxlength="18" value="Chandu" placeholder="Enter your name">
+      <button class="primary-btn save-btn" id="saveResultBtn">SAVE SCORE & RACE AGAIN</button><button class="text-btn" id="closeModalBtn">Close</button>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/race-telemetry.js') }}"></script>
+<script src="{{ url_for('static', filename='js/accessibility.js') }}"></script>
+<script src="{{ url_for('static', filename='js/race-storage.js') }}"></script>
+
+</body>
+</html>

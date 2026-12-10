@@ -1,0 +1,1 @@
+"""TypeMaster game data package."""
