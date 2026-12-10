@@ -1,0 +1,14 @@
+"""Registry for TypeMaster production domain services."""
+from importlib import import_module
+
+DOMAIN_MODULES = ['account_security', 'profile_customization', 'race_scheduling', 'race_scoring', 'vehicle_garage', 'track_environment', 'typing_curriculum', 'language_support', 'keyboard_diagnostics', 'practice_coaching', 'player_moderation', 'friend_graph', 'chat_messaging', 'team_management', 'club_operations', 'tournament_rules', 'league_operations', 'season_rewards', 'achievement_rules', 'quest_engine', 'economy_wallet', 'store_catalog', 'purchase_orders', 'inventory_management', 'gift_system', 'notification_center', 'email_workflows', 'analytics_events', 'telemetry_pipeline', 'leaderboard_views', 'matchmaking_quality', 'bot_personalities', 'network_sessions', 'room_lifecycle', 'replay_library', 'anti_cheat_signals', 'performance_monitoring', 'data_retention', 'backup_restore', 'api_governance', 'feature_flags', 'experimentation', 'localization_content', 'accessibility_preferences', 'support_desk', 'feedback_collection', 'content_moderation', 'daily_challenges', 'event_operations', 'season_pass', 'statistics_reports', 'data_import', 'data_export', 'database_health', 'cache_policy', 'configuration_rules', 'audit_trail', 'privacy_controls', 'recommendation_engine', 'tutorial_progress', 'race_telemetry', 'race_ghosting', 'keypress_timing', 'word_difficulty', 'adaptive_training', 'typo_analysis', 'typing_fluency', 'typing_accuracy', 'typing_speed', 'track_builder', 'track_validation', 'car_handling', 'collision_rules', 'boost_management', 'fuel_strategy', 'pit_stop_controller', 'race_director', 'spectator_mode', 'replay_compression', 'replay_search', 'replay_annotations', 'player_milestones', 'player_titles', 'profile_privacy', 'friend_recommendations', 'social_feed', 'club_championship', 'team_scrims', 'ranked_queue', 'casual_queue', 'queue_health', 'matchmaking_explanations', 'bot_training', 'bot_memory', 'network_quality', 'packet_metrics', 'reconnect_manager', 'room_permissions', 'room_chat', 'room_events', 'tournament_brackets', 'tournament_disputes', 'prize_distribution', 'league_schedule', 'season_missions', 'reward_claims', 'badge_catalog', 'badge_progress', 'wallet_ledger', 'store_promotions', 'order_fulfillment', 'refund_workflow', 'inventory_reservations', 'notification_delivery', 'notification_digest', 'email_verification', 'event_calendar', 'event_capacity', 'event_checkin', 'analytics_funnels', 'retention_cohorts', 'performance_budget', 'cache_invalidation', 'database_migrations', 'backup_scheduler', 'privacy_export', 'consent_manager']
+
+def list_domains():
+    """Return all registered service domains."""
+    return tuple(DOMAIN_MODULES)
+
+def load_domain(name):
+    """Import a registered domain after validating its identifier."""
+    if name not in DOMAIN_MODULES:
+        raise KeyError(f"Unknown domain: {name}")
+    return import_module(f"services.{name}")
